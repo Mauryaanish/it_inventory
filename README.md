@@ -55,6 +55,17 @@ This project simplifies the daily operations of IT inventory management through 
 4. Users can view and search inventory.
 5. Admin processes returned assets.
 
+## Technology Stack
+
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- PyInstaller
+
+
 ## Project Status
 
 Functional application with ongoing improvements.
