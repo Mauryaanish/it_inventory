@@ -1,0 +1,2475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>K2J GLOBAL IT INVENTORY</title>
+
+    
+<style>
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #3157a4;
+    --primary-dark: #24447f;
+    --sidebar: #17243b;
+    --sidebar-hover: #263d60;
+    --background: #e0cdcd;
+    --white: #ffffff;
+    --text: #263247;
+    --muted: #78869c;
+    --border: #dce2ea;
+    --success: #168653;
+    --danger: #d64545;
+    --shadow: 0 2px 10px rgba(30, 50, 80, 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.header {
+    height: 70px;
+    background: #ffffff;
+    color: #17243b;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid #e5eaf1;
+    box-shadow: 0 2px 8px rgba(20, 35, 60, 0.03);
+    position: relative;
+    z-index: 5;
+}
+
+/* =========================================
+   3. MAIN LAYOUT
+========================================= */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background: var(--background);
+}
+
+.page-section {
+    width: 100%;
+}
+
+.page-title {
+    margin: 0 0 25px;
+    color: #1c2c47;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+h1, h2, h3 {
+    color: #1c2c47;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+/* =========================================
+   4. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    padding: 28px 15px;
+}
+
+.sidebar-title {
+    color: #8293ad;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin: 5px 13px 22px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    margin-bottom: 7px;
+    color: #c2cede;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 550;
+    transition: all 0.2s ease;
+}
+
+.sidebar a:hover {
+    background: var(--sidebar-hover);
+    color: #ffffff;
+    padding-left: 20px;
+}
+
+.sidebar a.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(49, 87, 164, 0.25);
+}
+
+/* =========================================
+   5. CARDS
+========================================= */
+
+.card,
+.dashboard-card,
+.stat-card,
+.table-card {
+    background: #efe9e9;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover,
+.dashboard-card:hover,
+.stat-card:hover {
+    box-shadow: 0 5px 16px rgba(30, 50, 80, 0.07);
+}
+
+.table-card h2 {
+    margin-top: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================================
+   6. DASHBOARD SUMMARY CARDS
+========================================= */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: #efe9e9;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5eaf1;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.available-card {
+    border-left: 5px solid #20a36b;
+}
+
+.inuse-card {
+    border-left: 5px solid #3975d5;
+}
+
+.summary-card h3 {
+    margin: 0 0 13px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 35px;
+    font-weight: 750;
+    color: #1c2c47;
+}
+
+.available {
+    color: var(--success) !important;
+}
+
+.in-use {
+    color: var(--primary) !important;
+}
+
+/* =========================================
+   7. ADD ASSET FORM
+========================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #35445d;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(49, 87, 164, 0.10);
+}
+
+.required {
+    color: var(--danger);
+}
+
+/* =========================================
+   8. GENERAL BUTTONS
+========================================= */
+
+button,
+.btn {
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.submit-btn,
+.btn-primary {
+    margin-top: 22px;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 12px 24px;
+}
+
+.submit-btn:hover,
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.submit-btn:disabled {
+    background: #9ba9bd;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: #edf1f7;
+    color: #35445d;
+}
+
+.btn-secondary:hover {
+    background: #dfe6f1;
+}
+
+/* =========================================
+   9. TABLE CONTAINERS
+========================================= */
+
+.table-card,
+.table-container,
+.table-wrapper {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+    border-radius: 6px;
+    overflow: auto;
+    box-shadow: var(--shadow);
+}
+
+.table-wrapper {
+    margin-top: 15px;
+}
+
+/* =========================================
+   10. PROFESSIONAL FULL GRID TABLE
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* TABLE HEADER */
+
+table thead th {
+    background: #e9edf3;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 13px 12px;
+    text-align: left;
+    border: 1px solid #cbd3df;
+    vertical-align: middle;
+}
+
+/* TABLE BODY */
+
+table tbody td {
+    background: #ffffff;
+    color: #475467;
+    padding: 12px;
+    font-size: 13px;
+    border: 1px solid #dce2ea;
+    vertical-align: middle;
+}
+
+/* ALTERNATE ROW COLOURS */
+
+table tbody tr:nth-child(even) td {
+    background: #f7f9fc;
+}
+
+/* ROW HOVER */
+
+table tbody tr:hover td {
+    background: #edf4ff;
+}
+
+/* FIRST COLUMN */
+
+table tbody td:first-child {
+    color: #263d65;
+    font-weight: 650;
+}
+
+/* =========================================
+   11. INVENTORY TABLE GRID
+========================================= */
+
+#inventoryTable {
+    width: 100%;
+    border-collapse: collapse !important;
+    border-spacing: 0;
+    background: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#inventoryTable thead th {
+    background: #e9edf3 !important;
+    color: #344054 !important;
+    padding: 13px 12px;
+    border: 1px solid #cbd3df !important;
+    font-weight: 700;
+    vertical-align: middle;
+    min-width: 150px;
+}
+
+#inventoryTable tbody td {
+    padding: 12px;
+    color: #475467;
+    border: 1px solid #dce2ea !important;
+    vertical-align: middle;
+}
+
+#inventoryTable tbody tr:nth-child(even) td {
+    background: #f7f9fc;
+}
+
+#inventoryTable tbody tr:hover td {
+    background: #edf4ff !important;
+}
+
+#inventoryTable tbody td:first-child {
+    color: #263d65;
+    font-weight: 650;
+}
+
+/* ACTION COLUMN */
+
+#inventoryTable th:last-child,
+#inventoryTable td:last-child {
+    text-align: center;
+    min-width: 175px;
+}
+
+/* =========================================
+   12. TABLE FILTERS
+========================================= */
+
+table thead input,
+table thead select,
+#inventoryTable thead input,
+#inventoryTable thead select {
+    width: 100%;
+    min-width: 105px;
+    margin-top: 8px;
+    padding: 7px 8px;
+    border: 1px solid #cbd3df;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #475467;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+table thead input:focus,
+table thead select:focus {
+    outline: none;
+    border-color: #6b91cc;
+    box-shadow: 0 0 0 2px rgba(95, 143, 210, 0.10);
+}
+
+/* =========================================
+   13. INVENTORY SEARCH
+========================================= */
+
+.search-section {
+    background: #ffffff;
+    padding: 23px;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.inventory-search-controls {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.5fr) auto;
+    gap: 15px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.inventory-search-controls select,
+.inventory-search-controls input {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--text);
+}
+
+.search-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.search-buttons button {
+    min-height: 43px;
+    background: var(--primary);
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.search-buttons button:hover {
+    background: var(--primary-dark);
+}
+
+#showAllInventoryBtn {
+    background: #168653;
+}
+
+#showAllInventoryBtn:hover {
+    background: #116b41;
+}
+
+#inventoryMessage {
+    color: var(--primary);
+    margin-bottom: 0;
+}
+
+#recordCount {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+    margin-top: 15px;
+}
+
+/* =========================================
+   14. STATUS BADGES
+========================================= */
+
+.status,
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-available {
+    background: #e2f7eb;
+    color: #16834b;
+}
+
+.status-in-use {
+    background: #e7efff;
+    color: #2864dc;
+}
+
+/* =========================================
+   15. RETURN TO STOCK BUTTON
+========================================= */
+
+.return-btn {
+    background: #e5f2e9;
+    color: #247344;
+    border: 1px solid #bcdcc7;
+    padding: 7px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.return-btn:hover {
+    background: #d9efe2;
+}
+
+/* =========================================
+   16. DELETE BUTTON
+========================================= */
+
+.delete-btn {
+    background: #fbe9e9;
+    color: #b83232;
+    border: 1px solid #efc5c5;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background: #ffe3e3;
+}
+
+/* =========================================
+   17. FLASH MESSAGES
+========================================= */
+
+.message {
+    padding: 13px 16px;
+    margin-bottom: 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.message.success {
+    background: #e2f7eb;
+    color: #166534;
+    border: 1px solid #bbebce;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #991b1b;
+    border: 1px solid #f5caca;
+}
+
+/* =========================================
+   18. ASSET TAG VALIDATION
+========================================= */
+
+.tag-message {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.tag-checking {
+    color: #d97706;
+}
+
+.tag-exists {
+    color: var(--danger);
+}
+
+.tag-available {
+    color: var(--success);
+}
+
+/* =========================================
+   19. EMPTY TABLE MESSAGE
+========================================= */
+
+.empty {
+    text-align: center;
+    padding: 28px !important;
+    color: #8a96a8;
+    background: #ffffff;
+}
+
+/* =========================================
+   20. SCROLLBAR
+========================================= */
+
+.table-card::-webkit-scrollbar,
+.table-container::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+.table-card::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb,
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #c5ceda;
+    border-radius: 10px;
+}
+
+.table-card::-webkit-scrollbar-track,
+.table-container::-webkit-scrollbar-track,
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f1f3f6;
+}
+
+/* =========================================
+   21. RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .inventory-search-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-buttons {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   22. RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: 60px;
+        padding: 0 15px;
+        font-size: 17px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar-title {
+        width: 100%;
+        margin: 5px 10px;
+    }
+
+    .sidebar a {
+        display: inline-flex;
+        padding: 10px 12px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .inventory-search-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .search-buttons {
+        grid-column: auto;
+        flex-wrap: wrap;
+    }
+
+    .card,
+    .table-card,
+    .search-section {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    table thead th,
+    table tbody td {
+        padding: 10px;
+    }
+}
+
+
+/* =========================================
+   UPDATED COLOUR THEME
+========================================= */
+
+/* PAGE BACKGROUND - WHITE */
+
+body,
+.layout,
+.main-content {
+    background: #ffffff !important;
+}
+
+/* DASHBOARD AVAILABLE STOCK CARD */
+
+.available-card {
+    background: #e8f5ed !important;
+    border: 1px solid #c4e5d0 !important;
+    border-left: 5px solid #198754 !important;
+}
+
+.available-card h3 {
+    color: #287348 !important;
+}
+
+.available-card p {
+    color: #146c43 !important;
+}
+
+/* DASHBOARD IN-USE STOCK CARD */
+
+.inuse-card {
+    background: #e8f0fc !important;
+    border: 1px solid #c9d9f3 !important;
+    border-left: 5px solid #3975d5 !important;
+}
+
+.inuse-card h3 {
+    color: #315b9c !important;
+}
+
+.inuse-card p {
+    color: #2456a6 !important;
+}
+
+/* TABLE HEADER BACKGROUND */
+
+#inventoryTable thead th {
+    background: #dce7f5 !important;
+    color: #233c60 !important;
+    border: 1px solid #b9c9df !important;
+    font-weight: 700;
+}
+
+/* TABLE HEADER FILTER INPUTS */
+
+#inventoryTable thead select,
+#inventoryTable thead input {
+    background: #ffffff !important;
+    border: 1px solid #bdcce0 !important;
+    color: #344054 !important;
+}
+
+/* TABLE BODY */
+
+#inventoryTable tbody td {
+    background: #ffffff;
+    border: 1px solid #dce2ea !important;
+}
+
+/* ALTERNATE ROW */
+
+#inventoryTable tbody tr:nth-child(even) td {
+    background: #f5f8fc;
+}
+
+/* TABLE HOVER */
+
+#inventoryTable tbody tr:hover td {
+    background: #eaf2ff !important;
+}
+
+/* OTHER CONTENT CARDS */
+
+.card,
+.dashboard-card,
+.stat-card,
+.table-card,
+.search-section {
+    background: #ffffff;
+}
+
+.logout-btn {
+    position: fixed !important;
+    top: 20px;
+    right: 20px;
+
+    background: #dc3545;
+    color: white !important;
+    padding: 9px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    z-index: 99999;
+    display: inline-block;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
+}
+</style>
+
+
+</head>
+
+<body>
+    
+    <!-- HEADER -->
+
+    <header class="header">
+        K2J GLOBAL IT INVENTORY
+    </header>
+    <a href="{{ url_for('logout') }}"
+        onclick="event.preventDefault(); document.getElementById('logoutForm').submit();"
+        class="logout-btn">
+            Logout
+        </a>
+
+        <form id="logoutForm"
+            action="{{ url_for('logout') }}"
+            method="POST"
+            style="display: none;">
+        </form>
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">MAIN MENU</div>
+
+            <a href="#"
+               class="active"
+               onclick="showSection('dashboard', this); return false;">
+                &#127968; Dashboard
+            </a>
+            {% if current_user.role == 'admin' %}
+            <a href="#"
+               onclick="showSection('add-asset', this); return false;">
+                &#43; Add Asset
+            </a>
+            {% endif %}
+
+            {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('allocate') }}">
+                &#128100; Allot System
+            </a>
+            {% endif %}
+
+            <a href="#"
+               onclick="showSection('inventory-search', this); loadSearchOptions(); return false;">
+                &#128269; Inventory Search
+            </a>
+            
+
+            {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('users') }}">
+                &#128100; User Management
+            </a>
+            {% endif %}
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- ========================================= -->
+            <!-- DASHBOARD SECTION -->
+            <!-- ========================================= -->
+
+            <section id="dashboard" class="page-section">
+
+                <h1 class="page-title">Dashboard</h1>
+
+                <!-- STOCK SUMMARY -->
+
+                <div class="summary">
+
+                    <div class="summary-card available-card">
+                        <h3>Available Stock</h3>
+                        <p class="available">{{ available_total }}</p>
+                    </div>
+
+                    <div class="summary-card inuse-card">
+                        <h3>In Use Stock</h3>
+                        <p class="in-use">{{ in_use_total }}</p>
+                    </div>
+
+                </div>
+
+
+                <!-- HARDWARE STOCK TABLE -->
+
+                <div class="table-card">
+
+                    <h2>Hardware Stock Summary</h2>
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Hardware Type</th>
+                                    <th>Total Stock</th>
+                                    <th>Available Count</th>
+                                    <th>In Use Count</th>
+                                </tr>
+                            </thead>
+                            {% set server_types = ['server', 'sfp1g', 'sfp10g', 'dac cable'] %}
+
+                            <tbody>
+
+                                {% for item in stock if (item[0] or '')|lower|trim not in server_types %}
+
+                                <tr>
+                                    <td>{{ item[0] or 'Unspecified' }}</td>
+
+                                    <td class="count total">{{ item[1] + item[2] }}</td>
+
+                                    <td class="count available">{{ item[1] }}</td>
+
+                                    <td class="count in-use">{{ item[2] }}</td>
+                                </tr>
+
+                                {% else %}
+
+                                <tr>
+                                    <td colspan="4" class="empty">
+                                        No hardware records found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+                </div>
+
+                <!-- SERVER STOCK TABLE -->
+                <div class="table-card">
+
+                    <h2>Server Stock Summary</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Server Hardware Type</th>
+                                <th>Total Stock</th>
+                                <th>Available Count</th>
+                                <th>In Use Count</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in stock if (item[0] or '')|lower|trim in server_types %}
+
+                            <tr>
+                                <td>{{ item[0] }}</td>
+
+                                <td class="count total">
+                                    {{ item[1] + item[2] }}
+                                </td>
+
+                                <td class="count available">
+                                    {{ item[1] }}
+                                </td>
+
+                                <td class="count in-use">
+                                    {{ item[2] }}
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    No server records found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- HARDWARE WORK MODE SUMMARY -->
+
+                <div class="table-card">
+
+                    <h2>Hardware Usage by Work Mode</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Hardware Type</th>
+                                <th>Office</th>
+                                <th>WFH</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in work_mode_stock %}
+
+                            <tr>
+
+                                <td>{{ item[0] or 'Unspecified' }}</td>
+
+                                <td class="count">
+                                    {{ item[1] }}
+                                </td>
+
+                                <td class="count">
+                                    {{ item[2] }}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="3" class="empty">
+                                    No hardware usage records found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- ADD ASSET SECTION -->
+            <!-- ========================================= -->
+
+            <section id="add-asset" class="page-section" style="display:none;">
+
+                <h1 class="page-title">Add Asset</h1>
+
+                <!-- FLASH MESSAGES -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+
+                <!-- ADD NEW ASSET FORM -->
+
+                <div class="table-card">
+
+                    <h2>Add New Asset</h2>
+
+                    <form method="POST"
+                          action="{{ url_for('index') }}"
+                          id="assetForm">
+
+                        <div class="form-grid">
+
+                            <!-- ASSET TAG -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    Asset Tag # <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="asset_tag"
+                                    id="asset_tag"
+                                    placeholder="Enter Asset Tag"
+                                    required
+                                    autocomplete="off"
+                                >
+
+                                <small id="asset_tag_message"
+                                       class="tag-message"></small>
+
+                            </div>
+
+
+                            <!-- HARDWARE TYPE -->
+
+                            <div class="form-group">
+
+                                <label>Hardware Type</label>
+
+                                <select name="hardware_type">
+
+                                    <option value="">Select Hardware Type</option>
+
+                                    {% for item in hardware_types %}
+                                        <option value="{{ item }}">{{ item }}</option>
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- BRAND -->
+
+                            <div class="form-group">
+
+                                <label>Brand</label>
+
+                                <input
+                                    type="text"
+                                    name="brand"
+                                    placeholder="Enter Brand"
+                                >
+
+                            </div>
+
+
+                            <!-- MODEL NAME -->
+
+                            <div class="form-group">
+
+                                <label>Model Name</label>
+
+                                <input
+                                    type="text"
+                                    name="model_name"
+                                    placeholder="Enter Model Name"
+                                >
+
+                            </div>
+
+
+                            <!-- SERIAL NUMBER -->
+
+                            <div class="form-group">
+
+                                <label>Serial Number</label>
+
+                                <input
+                                    type="text"
+                                    name="serial_number"
+                                    placeholder="Enter Serial Number"
+                                >
+
+                            </div>
+
+
+                            <!-- SERVICE TAG -->
+
+                            <div class="form-group">
+
+                                <label>Service Tag</label>
+
+                                <input
+                                    type="text"
+                                    name="service_tag"
+                                    placeholder="Enter Service Tag"
+                                >
+
+                            </div>
+
+
+                            <!-- PROCESSOR -->
+
+                            <div class="form-group">
+
+                                <label>Processor</label>
+
+                                <input
+                                    type="text"
+                                    name="processor"
+                                    placeholder="e.g. Intel Core i5"
+                                >
+
+                            </div>
+
+
+                            <!-- OPERATING SYSTEM -->
+
+                            <div class="form-group">
+
+                                <label>Operating System (OS)</label>
+
+                                <input
+                                    type="text"
+                                    name="operating_system"
+                                    placeholder="e.g. Windows 11"
+                                >
+
+                            </div>
+
+
+                            <!-- RAM -->
+
+                            <div class="form-group">
+
+                                <label>RAM</label>
+
+                                <input
+                                    type="text"
+                                    name="ram"
+                                    placeholder="e.g. 16 GB"
+                                >
+
+                            </div>
+
+
+                            <!-- STORAGE -->
+
+                            <div class="form-group">
+
+                                <label>Hard Disk / Storage</label>
+
+                                <input
+                                    type="text"
+                                    name="hard_disk_storage"
+                                    placeholder="e.g. 512 GB SSD"
+                                >
+
+                            </div>
+
+
+                            <!-- IP ADDRESS -->
+
+                            <div class="form-group">
+
+                                <label>IP Address</label>
+
+                                <input
+                                    type="text"
+                                    name="ip_address"
+                                    placeholder="Enter IP Address"
+                                >
+
+                            </div>
+
+
+                            <!-- CURRENT STATUS -->
+
+                            <div class="form-group">
+
+                                <label>Current Status</label>
+
+                                <select name="current_status" required>
+
+                                    {% for item in current_statuses %}
+                                        <option value="{{ item }}"
+                                            {% if item == "Available" %}selected{% endif %}>
+                                            {{ item }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- INVOICE NUMBER -->
+
+                            <div class="form-group">
+
+                                <label>Invoice Number</label>
+
+                                <input
+                                    type="text"
+                                    name="invoice_number"
+                                    placeholder="Enter Invoice Number"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SAVE BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                            id="saveButton"
+                            disabled
+                        >
+                            + Save Asset
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ASSET RECORDS
+
+                <div class="table-card" style="margin-top:25px;">
+
+                    <h2>Asset Records ({{ assets|length }})</h2>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Asset Tag #</th>
+                                    <th>Hardware Type</th>
+                                    <th>Brand</th>
+                                    <th>Model Name</th>
+                                    <th>Serial Number</th>
+                                    <th>Service Tag</th>
+                                    <th>Processor</th>
+                                    <th>Operating System (OS)</th>
+                                    <th>RAM</th>
+                                    <th>Hard Disk / Storage</th>
+                                    <th>IP Address</th>
+                                    <th>Current Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for asset in assets %}
+
+                                <tr>
+
+                                    {% for value in asset %}
+                                        <td>{{ value or '-' }}</td>
+                                    {% endfor %}
+
+                                </tr>
+
+                                {% else %}
+
+                                <tr>
+                                    <td colspan="12" class="empty">
+                                        No available assets found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div> -->
+
+            </section>
+
+
+            <!-- ========================================= -->
+            <!-- INVENTORY SEARCH SECTION -->
+            <!-- ========================================= -->
+
+            <section id="inventory-search"
+                     class="page-section"
+                     style="display:none;">
+
+                <h1 class="page-title">Inventory Search</h1>
+
+
+                <!-- SEARCH CONTROLS -->
+
+                <div class="table-card">
+
+                    <h2>Search Inventory</h2>
+
+                    <div class="inventory-search-controls">
+
+                        <div class="form-group">
+
+                            <label>Search By</label>
+
+                            <select id="searchField">
+
+                                <option value="asset_tag">
+                                    Asset Tag #
+                                </option>
+
+                                <option value="employee_name">
+                                    Employee Name
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Select Value</label>
+
+                            <select id="searchValue">
+
+                                <option value="">
+                                    Select Value
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group search-buttons">
+
+                            <button type="button"
+                                    id="searchInventoryBtn">
+                                Search
+                            </button>
+
+                            <button type="button"
+                                    id="showAllInventoryBtn">
+                                Show All
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="inventoryMessage"></p>
+
+                </div>
+
+
+                <!-- INVENTORY RECORDS TABLE -->
+
+                <div class="table-card" style="margin-top:25px;">
+
+                    <h2>Inventory Records</h2>
+
+                    <p id="recordCount">
+                        Click Show All to view all records.
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table id="inventoryTable">
+
+                            <thead id="inventoryTableHead"></thead>
+
+                            <tbody id="inventoryTableBody">
+
+                                <tr>
+                                    <td class="empty">
+                                        No records loaded.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script>
+
+
+    // =====================================================
+    // PAGE SECTION SWITCHING
+    // =====================================================
+
+    function showSection(sectionId, clickedLink) {
+
+        document.querySelectorAll(".page-section").forEach(section => {
+
+            section.style.display = "none";
+
+        });
+
+        const selectedSection = document.getElementById(sectionId);
+
+        if (selectedSection) {
+
+            selectedSection.style.display = "block";
+
+        }
+
+        document.querySelectorAll(".sidebar a").forEach(link => {
+
+            link.classList.remove("active");
+
+        });
+
+        if (clickedLink) {
+
+            clickedLink.classList.add("active");
+
+        }
+
+    }
+
+
+    // =====================================================
+    // ASSET TAG DUPLICATE VALIDATION
+    // =====================================================
+
+    const assetTagInput = document.getElementById("asset_tag");
+
+    const assetTagMessage = document.getElementById("asset_tag_message");
+
+    const saveButton = document.getElementById("saveButton");
+
+    const assetForm = document.getElementById("assetForm");
+
+    let checkTimeout;
+
+    let requestNumber = 0;
+
+    let tagIsAvailable = false;
+
+
+    assetTagInput.addEventListener("input", function () {
+
+        clearTimeout(checkTimeout);
+
+        const assetTag = this.value.trim();
+
+        const currentRequest = ++requestNumber;
+
+        tagIsAvailable = false;
+
+        saveButton.disabled = true;
+
+        assetTagMessage.textContent = "";
+
+        assetTagMessage.className = "tag-message";
+
+        if (!assetTag) {
+
+            return;
+
+        }
+
+        assetTagMessage.textContent = "Checking Asset Tag...";
+
+        assetTagMessage.classList.add("tag-checking");
+
+
+        checkTimeout = setTimeout(async function () {
+
+            try {
+
+                const response = await fetch(
+                    `/check-asset-tag?asset_tag=${encodeURIComponent(assetTag)}`
+                );
+
+                if (!response.ok) {
+
+                    throw new Error("Server validation failed");
+
+                }
+
+                const result = await response.json();
+
+
+                // Ignore outdated responses
+
+                if (
+                    currentRequest !== requestNumber ||
+                    assetTagInput.value.trim() !== assetTag
+                ) {
+
+                    return;
+
+                }
+
+
+                if (result.exists) {
+
+                    tagIsAvailable = false;
+
+                    assetTagMessage.textContent =
+                        "✖ This Asset Tag already exists!";
+
+                    assetTagMessage.className =
+                        "tag-message tag-exists";
+
+                    saveButton.disabled = true;
+
+                } else {
+
+                    tagIsAvailable = true;
+
+                    assetTagMessage.textContent =
+                        "✔ Asset Tag is available!";
+
+                    assetTagMessage.className =
+                        "tag-message tag-available";
+
+                    saveButton.disabled = false;
+
+                }
+
+            } catch (error) {
+
+                tagIsAvailable = false;
+
+                assetTagMessage.textContent =
+                    "Unable to check Asset Tag. Please try again.";
+
+                assetTagMessage.className =
+                    "tag-message tag-exists";
+
+                saveButton.disabled = true;
+
+            }
+
+        }, 400);
+
+    });
+
+
+    // Final validation before submitting
+
+    assetForm.addEventListener("submit", function (event) {
+
+        if (!tagIsAvailable || !assetTagInput.value.trim()) {
+
+            event.preventDefault();
+
+            alert("Please enter a valid and available Asset Tag.");
+
+            assetTagInput.focus();
+
+        }
+
+    });
+
+
+    // =====================================================
+    // INVENTORY SEARCH DROPDOWN
+    // =====================================================
+
+    async function loadSearchOptions() {
+
+        const field = document.getElementById("searchField").value;
+
+        const dropdown = document.getElementById("searchValue");
+
+        dropdown.innerHTML = '<option value="">Loading...</option>';
+
+        try {
+
+            const response = await fetch(
+                `/api/inventory-options?field=${encodeURIComponent(field)}`
+            );
+
+            if (!response.ok) {
+
+                throw new Error("Unable to load options");
+
+            }
+
+            const result = await response.json();
+
+            dropdown.innerHTML = '<option value="">Select Value</option>';
+
+            result.options.forEach(value => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+
+                option.textContent = value;
+
+                dropdown.appendChild(option);
+
+            });
+
+        } catch (error) {
+
+            dropdown.innerHTML =
+                '<option value="">Unable to load values</option>';
+
+            document.getElementById("inventoryMessage").textContent =
+                "Unable to load search options.";
+
+        }
+
+    }
+
+
+    // Change dropdown values when search field changes
+
+    document.getElementById("searchField").addEventListener(
+        "change",
+        loadSearchOptions
+    );
+
+
+    // =====================================================
+    // SEARCH SELECTED INVENTORY
+    // =====================================================
+
+    document.getElementById("searchInventoryBtn").addEventListener(
+        "click",
+        async function () {
+
+            const field = document.getElementById("searchField").value;
+
+            const value = document.getElementById("searchValue").value;
+
+            if (!value) {
+
+                alert("Please select an Asset Tag or Employee Name.");
+
+                return;
+
+            }
+
+            await fetchInventoryRecords(
+                `?field=${encodeURIComponent(field)}&value=${encodeURIComponent(value)}`
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // SHOW ALL INVENTORY
+    // =====================================================
+
+    document.getElementById("showAllInventoryBtn").addEventListener(
+        "click",
+        async function () {
+
+            await fetchInventoryRecords("?show_all=true");
+
+        }
+    );
+
+
+    // =====================================================
+    // FETCH INVENTORY RECORDS
+    // =====================================================
+
+    let inventoryData = [];
+
+    let inventoryColumns = [];
+
+
+    async function fetchInventoryRecords(query) {
+
+        const message = document.getElementById("inventoryMessage");
+
+        message.textContent = "Loading inventory records...";
+
+        try {
+
+            const response = await fetch(
+                `/api/inventory-records${query}`
+            );
+
+            if (!response.ok) {
+
+                throw new Error("Unable to fetch inventory");
+
+            }
+
+            const result = await response.json();
+
+            inventoryData = result.records || [];
+
+            inventoryColumns = result.columns || [];
+
+            renderInventoryTable();
+
+            message.textContent = inventoryData.length
+                ? "Inventory records loaded successfully."
+                : "No matching inventory records found.";
+
+        } catch (error) {
+
+            message.textContent = "Error loading inventory records.";
+
+        }
+
+    }
+
+
+    // =====================================================
+    // TABLE HEADERS AND COLUMN FILTERS
+    // =====================================================
+
+    function renderInventoryTable() {
+
+        const head = document.getElementById("inventoryTableHead");
+
+        const body = document.getElementById("inventoryTableBody");
+
+        head.innerHTML = "";
+
+        body.innerHTML = "";
+
+        document.getElementById("recordCount").textContent =
+            `Total Records: ${inventoryData.length}`;
+
+
+        if (!inventoryData.length) {
+
+            body.innerHTML = `
+                <tr>
+                    <td colspan="16" class="empty">
+                        No inventory records found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        const headerRow = document.createElement("tr");
+
+
+        inventoryColumns.forEach(column => {
+
+            const th = document.createElement("th");
+
+            const label = document.createElement("div");
+
+            label.textContent = column
+                .replaceAll("_", " ")
+                .toUpperCase();
+
+
+            const filter = document.createElement("select");
+
+            filter.dataset.column = column;
+
+
+            const allOption = document.createElement("option");
+
+            allOption.value = "";
+
+            allOption.textContent = "All";
+
+            filter.appendChild(allOption);
+
+
+            const values = [
+                ...new Set(
+                    inventoryData
+                        .map(record => record[column] ?? "")
+                        .filter(value => value !== "")
+                )
+            ].sort((a, b) =>
+                String(a).localeCompare(String(b))
+            );
+
+
+            values.forEach(value => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+
+                option.textContent = value;
+
+                filter.appendChild(option);
+
+            });
+
+
+            filter.addEventListener(
+                "change",
+                applyInventoryFilters
+            );
+
+
+            th.appendChild(label);
+
+            th.appendChild(filter);
+
+            headerRow.appendChild(th);
+
+        });
+
+        // Action column header
+        const actionHeader = document.createElement("th");
+        actionHeader.textContent = "ACTION";
+        headerRow.appendChild(actionHeader);
+        head.appendChild(headerRow);
+
+        applyInventoryFilters();
+
+    }
+
+
+    // =====================================================
+    // APPLY INDIVIDUAL COLUMN FILTERS
+    // =====================================================
+
+    function applyInventoryFilters() {
+
+        const filters = {};
+
+        document.querySelectorAll(
+            "#inventoryTableHead select"
+        ).forEach(select => {
+
+            if (select.value !== "") {
+
+                filters[select.dataset.column] = select.value;
+
+            }
+
+        });
+
+
+        const filteredRecords = inventoryData.filter(record => {
+
+            return Object.entries(filters).every(
+                ([column, value]) => {
+
+                    return String(record[column] ?? "") === value;
+
+                }
+            );
+
+        });
+
+
+        renderInventoryRows(filteredRecords);
+
+    }
+
+
+    // =====================================================
+    // DISPLAY FILTERED ROWS
+    // =====================================================
+    function renderInventoryRows(records) {
+
+        const body = document.getElementById("inventoryTableBody");
+
+        body.innerHTML = "";
+
+        if (!records.length) {
+
+            body.innerHTML = `
+                <tr>
+                    <td colspan="${inventoryColumns.length + (canEditInventory ? 1 : 0)}"
+                        class="empty">
+                        No matching records.
+                    </td>
+                </tr>
+            `;
+
+            document.getElementById("recordCount").textContent =
+                "Showing 0 records";
+
+            return;
+        }
+
+        records.forEach(record => {
+
+            const row = document.createElement("tr");
+
+            // Create editable inventory cells
+            inventoryColumns.forEach(column => {
+
+                const cell = createEditableCell(record, column);
+
+                row.appendChild(cell);
+
+            });
+
+            // Action column - Admin only
+            if (canEditInventory) {
+
+                const actionCell = document.createElement("td");
+
+                actionCell.style.whiteSpace = "nowrap";
+
+                // Return to Stock button
+                if (record.current_status === "In Use") {
+
+                    const returnButton = document.createElement("button");
+
+                    returnButton.textContent = "Return to Stock";
+
+                    returnButton.type = "button";
+
+                    returnButton.className = "return-btn";
+
+                    returnButton.onclick = () =>
+                        returnAsset(record.asset_tag);
+
+                    actionCell.appendChild(returnButton);
+
+                }
+
+                // Delete button
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+
+                deleteButton.type = "button";
+
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = () =>
+                    deleteAsset(record.asset_tag);
+
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+
+            }
+
+            body.appendChild(row);
+
+        });
+
+        document.getElementById("recordCount").textContent =
+            `Showing ${records.length} of ${inventoryData.length} records`;
+
+    }
+
+
+
+    // =====================================================
+    // OPEN SECTION AFTER REDIRECT
+    // =====================================================
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("section") === "add-asset") {
+
+        const addAssetLink = document.querySelector(
+            '.sidebar a[onclick*="add-asset"]'
+        );
+
+        if (addAssetLink) {
+
+            showSection("add-asset", addAssetLink);
+
+        }
+
+    }
+
+    
+    </script>
+
+    <!-- DATA SAVE BUTTON -->
+    <script>
+        document.getElementById("assetForm").addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const form = this;
+            const saveButton = document.getElementById("saveButton");
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+
+            try {
+
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form)
+                });
+
+                const result = await response.json();
+
+                alert(result.message);
+
+                if (result.success) {
+                    form.reset();
+
+                    // Refresh available asset records if this function exists
+                    if (typeof loadAvailableAssets === "function") {
+                        loadAvailableAssets();
+                    }
+                }
+
+            } catch (error) {
+
+                alert("Something went wrong. Please try again.");
+                console.error(error);
+
+            } finally {
+
+                saveButton.disabled = false;
+                saveButton.textContent = "Add Asset";
+
+            }
+
+        });
+    </script>
+    
+    <script>
+
+            async function returnAsset(assetTag) {
+
+                if (!confirm(`Return ${assetTag} to Available stock?`)) {
+                    return;
+                }
+
+                try {
+
+                    const response = await fetch(
+                        `/return-asset/${encodeURIComponent(assetTag)}`,
+                        {
+                            method: "POST"
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    alert(result.message);
+
+                    if (result.success) {
+                        await refreshInventory();
+                    }
+
+                } catch (error) {
+
+                    console.error("Return Asset Error:", error);
+                    alert("Unable to return asset. Check the browser console.");
+
+                }
+            }
+
+
+            async function deleteAsset(assetTag) {
+
+                if (!confirm(`Are you sure you want to permanently delete ${assetTag}?`)) {
+                    return;
+                }
+
+                try {
+
+                    const response = await fetch(
+                        `/delete-asset/${encodeURIComponent(assetTag)}`,
+                        {
+                            method: "POST"
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    alert(result.message);
+
+                    if (result.success) {
+                        await refreshInventory();
+                    }
+
+                } catch (error) {
+
+                    console.error("Delete Asset Error:", error);
+                    alert("Unable to delete asset. Check the browser console.");
+
+                }
+            }
+
+
+            // Refresh inventory table without reloading the page
+
+            async function refreshInventory() {
+
+                try {
+
+                    const response = await fetch(
+                        "/api/inventory-records?show_all=true"
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(result.message || "Unable to refresh inventory.");
+                    }
+
+                    inventoryData = result.records;
+
+                    renderInventoryTable();
+
+                } catch (error) {
+
+                    console.error("Inventory Refresh Error:", error);
+                    alert("Action completed, but inventory could not be refreshed.");
+
+                }
+            }
+    </script>
+
+    <script>
+
+        // =====================================================
+        // INLINE INVENTORY EDITING
+        // =====================================================
+
+        // Only Admin can edit
+        const canEditInventory = {{ (current_user.role == 'admin') | tojson }};
+
+        // Create inventory table cell
+        function createEditableCell(record, column) {
+
+            const cell = document.createElement("td");
+
+            const originalValue = record[column] ?? "";
+
+            cell.textContent = originalValue;
+
+            // Asset Tag and non-admin users cannot edit
+            if (column === "asset_tag" || !canEditInventory) {
+                return cell;
+            }
+
+            cell.style.cursor = "pointer";
+            cell.title = "Click to edit";
+
+            cell.addEventListener("click", function () {
+
+                // Prevent opening multiple editors
+                if (cell.querySelector("input")) {
+                    return;
+                }
+
+                const oldValue = record[column] ?? "";
+
+                cell.innerHTML = "";
+
+                const input = document.createElement("input");
+
+                input.type = "text";
+                input.value = oldValue;
+
+                input.style.width = "100%";
+                input.style.padding = "6px";
+                input.style.boxSizing = "border-box";
+
+                const saveButton = document.createElement("button");
+
+                saveButton.textContent = "Save";
+                saveButton.type = "button";
+
+                const cancelButton = document.createElement("button");
+
+                cancelButton.textContent = "Cancel";
+                cancelButton.type = "button";
+
+                saveButton.style.marginTop = "5px";
+                cancelButton.style.marginTop = "5px";
+
+                saveButton.style.marginRight = "5px";
+
+                cell.appendChild(input);
+                cell.appendChild(document.createElement("br"));
+                cell.appendChild(saveButton);
+                cell.appendChild(cancelButton);
+
+                input.focus();
+                input.select();
+
+                // Cancel editing
+                cancelButton.onclick = function (event) {
+
+                    event.stopPropagation();
+
+                    cell.textContent = oldValue;
+
+                };
+
+                // Save updated value
+                saveButton.onclick = async function (event) {
+
+                    event.stopPropagation();
+
+                    const newValue = input.value.trim();
+
+                    if (newValue === oldValue) {
+                        cell.textContent = oldValue;
+                        return;
+                    }
+
+                    saveButton.disabled = true;
+                    saveButton.textContent = "Saving...";
+
+                    try {
+
+                        const response = await fetch(
+                            "/api/update-inventory-field",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    asset_tag: record.asset_tag,
+
+                                    field: column,
+
+                                    value: newValue
+
+                                })
+                            }
+                        );
+
+                        const result = await response.json();
+
+                        if (!response.ok || !result.success) {
+
+                            throw new Error(
+                                result.message || "Update failed."
+                            );
+
+                        }
+
+                        // Update local record
+                        record[column] = result.value;
+
+                        // Update displayed value
+                        cell.textContent = result.value;
+
+                        alert("Record updated successfully.");
+
+                    } catch (error) {
+
+                        alert(error.message);
+
+                        cell.textContent = oldValue;
+
+                    }
+
+                };
+
+            });
+
+            return cell;
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+Flask
+pandas
+openpyxl
+SQLAlchemy
+Flask-SQLAlchemy
+Werkzeug

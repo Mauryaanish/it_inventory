@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allot System - K2J GLOBAL</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="m-0 font-sans bg-white text-slate-800">
+
+    <!-- HEADER -->
+    <header class="h-[70px] bg-blue-950 text-white flex items-center px-[30px] text-[23px] font-bold tracking-[1px] max-sm:px-[15px] max-sm:text-lg">
+        K2J GLOBAL IT INVENTORY
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="flex min-h-[calc(100vh-70px)] max-[700px]:flex-col">
+
+        <!-- SIDEBAR -->
+        <aside class="w-[230px] shrink-0 bg-slate-800 px-[15px] py-[25px] max-[700px]:w-full">
+
+            <div class="text-slate-400 text-xs font-bold mt-[5px] mx-[10px] mb-5">
+                MAIN MENU
+            </div>
+
+            <nav>
+
+                <a href="{{ url_for('home') }}"
+                   class="block px-[15px] py-[14px] text-white no-underline rounded-md mb-2 text-[15px] hover:bg-blue-600 transition duration-200">
+                    &#127968; Dashboard
+                </a>
+
+                <a href="{{ url_for('allocate') }}"
+                   class="block px-[15px] py-[14px] text-white no-underline rounded-md mb-2 text-[15px] bg-blue-600">
+                    &#128100; Allot System
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 min-w-0 p-[30px] bg-white max-[700px]:p-[15px]">
+
+            <div class="bg-white max-w-[850px] p-[30px] rounded-xl border border-slate-200 shadow-sm max-sm:p-5">
+
+                <h2 class="text-xl font-bold text-slate-800 mt-0 mb-[25px]">
+                    Allot System
+                </h2>
+
+                <!-- FLASH MESSAGES -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+
+                        <div class="px-4 py-3 rounded-md mb-4 text-sm font-medium
+                            {% if category == 'success' %}
+                                bg-green-100 text-green-800 border border-green-200
+                            {% else %}
+                                bg-red-100 text-red-800 border border-red-200
+                            {% endif %}">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+                {% endwith %}
+
+                <!-- ALLOT FORM -->
+                <form method="POST" action="{{ url_for('allocate') }}">
+
+                    <div class="grid grid-cols-2 gap-5 max-[700px]:grid-cols-1">
+
+                        <!-- HARDWARE TYPE -->
+                        <div class="flex flex-col">
+
+                            <label for="hardware_type"
+                                   class="text-sm font-bold text-slate-700 mb-2">
+                                Hardware Type
+                            </label>
+
+                            <select
+                                name="hardware_type"
+                                id="hardware_type"
+                                required
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                                <option value="">Select Hardware Type</option>
+
+                                {% for hardware in hardware_types %}
+                                    <option value="{{ hardware }}">
+                                        {{ hardware }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <!-- ASSET TAG -->
+                        <div class="flex flex-col">
+
+                            <label for="asset_tag"
+                                   class="text-sm font-bold text-slate-700 mb-2">
+                                Asset Tag #
+                            </label>
+
+                            <select
+                                name="asset_tag"
+                                id="asset_tag"
+                                required
+                                disabled
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                                <option value="">
+                                    Select Hardware Type First
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- EMPLOYEE NAME -->
+                        <div class="flex flex-col" id="employee_section">
+
+                            <label for="employee_name"
+                                   class="text-sm font-bold text-slate-700 mb-2">
+                                Employee Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="employee_name"
+                                id="employee_name"
+                                placeholder="Enter Employee Name"
+                                required
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                        </div>
+
+                        <!-- EXCHANGE NAME -->
+                        <div class="flex flex-col"
+                            id="exchange_section"
+                            style="display: none;">
+
+                            <label for="exchange"
+                                class="text-sm font-bold text-slate-700 mb-2">
+                                Exchange Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="exchange"
+                                id="exchange"
+                                placeholder="Enter Exchange Name"
+                                disabled
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                        </div>
+
+                        <!-- WORK MODE -->
+                        <div class="flex flex-col">
+
+                            <label for="work_mode"
+                                   class="text-sm font-bold text-slate-700 mb-2">
+                                Work Mode
+                            </label>
+
+                            <select
+                                name="work_mode"
+                                id="work_mode"
+                                required
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                                <option value="">Select Work Mode</option>
+
+                                {% for mode in work_modes %}
+                                    <option value="{{ mode }}">
+                                        {{ mode }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <!-- DEPARTMENT -->
+                        <div class="flex flex-col">
+
+                            <label for="department"
+                                   class="text-sm font-bold text-slate-700 mb-2">
+                                Department
+                            </label>
+
+                            <select
+                                name="department"
+                                id="department"
+                                required
+                                class="w-full p-3 border border-slate-300 rounded-md text-sm bg-white text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition">
+
+                                <option value="">Select Department</option>
+
+                                {% for department in departments %}
+                                    <option value="{{ department }}">
+                                        {{ department }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        disabled
+                        class="mt-[25px] bg-blue-600 hover:bg-blue-700 text-white border-0 px-[25px] py-[13px] rounded-md cursor-pointer text-[15px] font-semibold transition disabled:bg-slate-400 disabled:cursor-not-allowed disabled:opacity-70">
+
+                        Allot System
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const hardwareSelect = document.getElementById("hardware_type");
+        const assetSelect = document.getElementById("asset_tag");
+        const submitButton = document.getElementById("submitButton");
+
+        const employeeSection = document.getElementById("employee_section");
+        const employeeInput = document.getElementById("employee_name");
+
+        const exchangeSection = document.getElementById("exchange_section");
+        const exchangeSelect = document.getElementById("exchange");
+
+        let requestId = 0;
+
+        // SHOW OR HIDE EMPLOYEE / EXCHANGE
+        function toggleExchange() {
+
+            const isServer =
+                hardwareSelect.value.trim().toLowerCase() === "server";
+
+            if (isServer) {
+
+                // HIDE EMPLOYEE NAME
+                employeeSection.style.display = "none";
+                employeeInput.disabled = true;
+                employeeInput.required = false;
+                employeeInput.value = "";
+
+                // SHOW EXCHANGE NAME
+                exchangeSection.style.display = "flex";
+                exchangeSelect.disabled = false;
+                exchangeSelect.required = true;
+
+            } else {
+
+                // SHOW EMPLOYEE NAME
+                employeeSection.style.display = "flex";
+                employeeInput.disabled = false;
+                employeeInput.required = true;
+
+                // HIDE EXCHANGE NAME
+                exchangeSection.style.display = "none";
+                exchangeSelect.disabled = true;
+                exchangeSelect.required = false;
+                exchangeSelect.value = "";
+
+            }
+
+        }
+
+        // HARDWARE TYPE CHANGE
+        hardwareSelect.addEventListener("change", async function () {
+
+            const hardwareType = this.value;
+            const currentRequest = ++requestId;
+
+            toggleExchange();
+
+            assetSelect.innerHTML = "";
+            assetSelect.disabled = true;
+            submitButton.disabled = true;
+
+            if (!hardwareType) {
+
+                assetSelect.add(
+                    new Option("Select Hardware Type First", "")
+                );
+
+                return;
+            }
+
+            assetSelect.add(
+                new Option("Loading Asset Tags...", "")
+            );
+
+            try {
+
+                const response = await fetch(
+                    `/get-available-assets?hardware_type=${encodeURIComponent(hardwareType)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load assets");
+                }
+
+                const data = await response.json();
+
+                // Ignore old responses if hardware type changed
+                if (currentRequest !== requestId) {
+                    return;
+                }
+
+                assetSelect.innerHTML = "";
+
+                assetSelect.add(
+                    new Option("Select Asset Tag", "")
+                );
+
+                if (data.assets.length === 0) {
+
+                    assetSelect.add(
+                        new Option("No Available Assets", "")
+                    );
+
+                    assetSelect.disabled = true;
+
+                } else {
+
+                    data.assets.forEach(function (tag) {
+
+                        assetSelect.add(
+                            new Option(tag, tag)
+                        );
+
+                    });
+
+                    assetSelect.disabled = false;
+
+                }
+
+            } catch (error) {
+
+                if (currentRequest !== requestId) {
+                    return;
+                }
+
+                assetSelect.innerHTML = "";
+
+                assetSelect.add(
+                    new Option("Error Loading Assets", "")
+                );
+
+                assetSelect.disabled = true;
+
+                console.error(error);
+
+            }
+
+        });
+
+        // ENABLE SUBMIT BUTTON
+        assetSelect.addEventListener("change", function () {
+
+            submitButton.disabled = !this.value;
+
+        });
+
+        // INITIAL STATE
+        toggleExchange();
+
+    </script>
+
+</body>
+</html>

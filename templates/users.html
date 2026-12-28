@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | IT Asset Inventory</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263238;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #263b5e;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .page-title {
+            margin-bottom: 22px;
+        }
+
+        .page-title h2 {
+            margin: 0 0 7px;
+            color: #263b5e;
+        }
+
+        .page-title p {
+            margin: 0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            margin: 0 0 22px;
+            color: #263b5e;
+            font-size: 18px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd3dd;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3674c5;
+            box-shadow: 0 0 0 2px rgba(54, 116, 197, 0.12);
+        }
+
+        .password-help {
+            color: #7b8794;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* CREATE BUTTON */
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 11px 24px;
+            border: none;
+            border-radius: 5px;
+            background: #2878c8;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d5f9f;
+        }
+
+        /* FLASH MESSAGES */
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #e6f4ea;
+            color: #237a3b;
+            border: 1px solid #b7dfc1;
+        }
+
+        .message.error,
+        .message.danger {
+            background: #fdeaea;
+            color: #b42318;
+            border: 1px solid #f5c2c0;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        thead {
+            background: #eaf0f7;
+        }
+
+        th {
+            padding: 13px 14px;
+            text-align: left;
+            color: #344b68;
+            font-size: 13px;
+            border: 1px solid #d7e0eb;
+        }
+
+        td {
+            padding: 13px 14px;
+            font-size: 13px;
+            border: 1px solid #e0e6ed;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef5fc;
+        }
+
+        /* ROLE BADGES */
+
+        .role {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .role.admin {
+            background: #e8eefe;
+            color: #3157a4;
+        }
+
+        .role.user {
+            background: #e5f5ec;
+            color: #247443;
+        }
+
+        /* ACCOUNT STATUS */
+
+        .status-active {
+            color: #237a3b;
+            font-weight: 600;
+        }
+
+        .status-inactive {
+            color: #b42318;
+            font-weight: 600;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        .current-account {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* EMPTY TABLE */
+
+        .empty-message {
+            text-align: center;
+            color: #7b8794;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 15px;
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .container {
+                width: 95%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h2>IT Asset Inventory</h2>
+
+        <div>
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('users') }}">
+                User Management
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               onclick="event.preventDefault(); document.getElementById('logoutForm').submit();">
+                Logout
+            </a>
+
+            <form id="logoutForm"
+                  action="{{ url_for('logout') }}"
+                  method="POST"
+                  style="display:none;">
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <div class="page-title">
+
+            <h2>User Management</h2>
+
+            <p>
+                Create and manage login accounts for the inventory system.
+            </p>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- CREATE USER FORM -->
+
+        <div class="card">
+
+            <h3>Create New User</h3>
+
+            <form action="{{ url_for('users') }}" method="POST">
+
+                <div class="form-grid">
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            required
+                            minlength="3"
+                            autocomplete="off">
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            required
+                            minlength="6"
+                            autocomplete="new-password">
+
+                        <div class="password-help">
+                            Minimum 6 characters.
+                        </div>
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="form-group">
+
+                        <label for="role">
+                            User Role
+                        </label>
+
+                        <select id="role" name="role" required>
+
+                            <option value="">
+                                Select Role
+                            </option>
+
+                            <option value="admin">
+                                Admin
+                            </option>
+
+                            <option value="user">
+                                User
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CREATE ACCOUNT BUTTON -->
+
+                <button type="submit" class="submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- EXISTING USERS TABLE -->
+
+        <div class="card">
+
+            <h3>Existing Users</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Account Status</th>
+                            <th>Created At</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <!-- ID -->
+
+                            <td>
+                                {{ user.id }}
+                            </td>
+
+
+                            <!-- USERNAME -->
+
+                            <td>
+                                {{ user.username }}
+                            </td>
+
+
+                            <!-- ROLE -->
+
+                            <td>
+
+                                <span class="role {{ user.role }}">
+                                    {{ user.role }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- ACCOUNT STATUS -->
+
+                            <td>
+
+                                {% if user.is_active %}
+
+                                    <span class="status-active">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-inactive">
+                                        Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- CREATED DATE -->
+
+                            <td>
+                                {{ user.created_at }}
+                            </td>
+
+
+                            <!-- ACTION BUTTON -->
+
+                            <td>
+
+                                {% if user.id|string != current_user.id|string %}
+
+                                    <form
+                                        action="{{ url_for('delete_user', user_id=user.id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete {{ user.username }}? This action cannot be undone.');">
+
+                                        <button
+                                            type="submit"
+                                            class="delete-btn">
+
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="current-account">
+                                        Current Account
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <!-- NO USERS FOUND -->
+
+                        <tr>
+
+                            <td colspan="6" class="empty-message">
+                                No users found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
